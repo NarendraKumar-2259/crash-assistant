@@ -16,8 +16,13 @@ from config import COLLECTION, DB_DIR, EMBED_MODEL, TOP_K
 TASK = "Given an Android crash, retrieve documentation that explains its cause and fix"
 
 LOGCAT_PREFIX = re.compile(
-    r"^\d\d-\d\d \d\d:\d\d:\d\d\.\d+\s+\d+\s+\d+\s+[VDIWEFA]\s+[^:]*:\s?"   # 12-24 09:14:02.118 1 1 E Tag:
-    r"|^[VDIWEFA]/[^(]+\(\s*\d+\):\s?"                                      # E/Tag( 123):
+    r"^(?:\d{4}-)?\d\d-\d\d \d\d:\d\d:\d\d\.\d+\s+(?:"   # date and time, then one of:
+    r"\d+\s+\d+\s+[VDIWEFA]\s+[^:]*:\s?"                 # adb logcat:            9120  9120 E Tag:
+    r"|\d+-\d+/\S+\s+[VDIWEFA]/[^:]*:\s?"                 # older Android Studio:  9120-9120/com.app E/Tag:
+    r"|\d+-\d+\s.{1,150}?\s[VDIWEFA]\s{1,2}"              # Android Studio:        9120-9120  Tag  com.app  E
+    r")"
+    r"|^[VDIWEFA]/[^(]+\(\s*\d+\):\s?"                    # adb logcat -v brief:   E/Tag( 9120):
+    r"|^ {20,}"                                            # Android Studio indents the lines that follow
 )
 PROBLEM = re.compile(r"(Exception|Error)\b|^ANR in|^Reason:|signal \d+ \(SIG|waiting to lock")
 FRAMES = 3
@@ -33,7 +38,7 @@ MERGE_K = 10
 
 
 def clean(crash):
-    """Remove the date, process id and tag that logcat puts before each line."""
+    """Remove the date, process id and tag that Logcat puts before each line."""
     return "\n".join(LOGCAT_PREFIX.sub("", line).rstrip() for line in crash.splitlines())
 
 
@@ -66,7 +71,7 @@ def words(text):
 def api_names(crash_lines):
     """Android calls in the stack frames, such as BitmapFactory decodeResource."""
     names = []
-    for frame in re.findall(r"^at ((?:android|androidx|kotlin|kotlinx|java)\.[\w.$]+)\(", crash_lines, flags=re.M):
+    for frame in re.findall(r"^at ((?:android|androidx|kotlin|kotlinx|java)\.[\w.$]+)\s?\(", crash_lines, flags=re.M):
         cls, method = frame.split(".")[-2:]
         if cls.split("$")[0] not in COMMON_CLASSES:
             names += [cls, method]

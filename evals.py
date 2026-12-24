@@ -116,9 +116,15 @@ def count(results):
     return f"{sum(sum(r['checks'].values()) for r in results)}/{sum(len(r['checks']) for r in results)}"
 
 
-def last_score():
-    files = sorted(RESULTS_DIR.glob("*.json"))
-    return json.loads(files[-1].read_text(encoding="utf-8"))["score"] if files else None
+def last_score(results):
+    """Score of the last run with the same crashes and the same number of checks."""
+    names, total = [r["case"] for r in results], count(results).split("/")[1]
+    for path in sorted(RESULTS_DIR.glob("*.json"), reverse=True):
+        report = json.loads(path.read_text(encoding="utf-8"))
+        same_cases = [r["case"] for r in report["results"]] == names
+        if same_cases and report["score"].split("/")[1] == total:
+            return report["score"]
+    return None
 
 
 def main():
@@ -151,7 +157,7 @@ def main():
     if retrieval_only:
         return
 
-    previous = last_score()
+    previous = last_score(results)
     if previous:
         print(f"Last run: {previous}")
     RESULTS_DIR.mkdir(exist_ok=True)

@@ -40,7 +40,9 @@ REMINDER = "Start with the Covered line. End every sentence in Cause and Fix wit
 
 # Frames from these packages are not the app's own code.
 SYSTEM_CODE = ("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.", "dalvik.",
-               "com.android.", "com.google.", "libcore.", "sun.", "jdk.")
+               "com.android.", "com.google.", "libcore.", "sun.", "jdk.", "okhttp3.", "okio.",
+               "retrofit2.", "com.squareup.", "io.reactivex.", "io.ktor.", "dagger.", "org.koin.",
+               "com.bumptech.glide.", "coil.", "coil3.", "org.json.")
 
 
 def look_at(crash):
@@ -49,9 +51,9 @@ def look_at(crash):
     process = re.search(r"^(?:Process:|ANR in)\s+([\w.]+)", text, flags=re.M)
     package = process[1] if process else None
 
-    root_cause = text.split("Caused by:")[-1]           # the last one is where it began
+    root_cause = re.split(r"Caused by:?\s", text)[-1]    # the last one is where it began
     for part in (root_cause, text):
-        frames = re.findall(r"^\s*at ([\w.$<>]+)\(([\w$]+\.(?:kt|java):\d+)\)", part, flags=re.M)
+        frames = re.findall(r"^\s*at ([\w.$<>]+)\s?\(([\w$]+\.(?:kt|java):\d+)\)", part, flags=re.M)
         own = [f for f in frames if package and f[0].startswith(package + ".")]
         other = [f for f in frames if not f[0].startswith(SYSTEM_CODE)]
         for method, place in own[:1] or other[:1]:
