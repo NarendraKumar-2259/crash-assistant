@@ -1,0 +1,7 @@
+ANR in com.example.shop (com.example.shop/.OrderActivity)
+PID: 7731
+Reason: Input dispatching timed out (com.example.shop/com.example.shop.OrderActivity is not responding. Waited 5001ms for MotionEvent)
+"main" prio=5 tid=1 Blocked
+  at com.example.shop.OrderRepository.load(OrderRepository.kt:58)
+  - waiting to lock <0x0c4a1f2e> held by thread 23
+  at com.example.shop.OrderActivity.onResume(OrderActivity.kt:77)

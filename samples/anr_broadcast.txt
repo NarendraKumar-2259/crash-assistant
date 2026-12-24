@@ -1,0 +1,9 @@
+ANR in com.example.orders
+PID: 8240
+Reason: Broadcast of Intent { act=com.example.orders.ORDER_UPDATED flg=0x10000010 cmp=com.example.orders/.OrderUpdateReceiver }
+"main" prio=5 tid=1 Native
+  at java.net.SocketInputStream.socketRead0(Native method)
+  at java.net.SocketInputStream.read(SocketInputStream.java:191)
+  at com.example.orders.OrderApi.fetchOrder(OrderApi.kt:47)
+  at com.example.orders.OrderUpdateReceiver.onReceive(OrderUpdateReceiver.kt:29)
+  at android.app.ActivityThread.handleReceiver(ActivityThread.java:4725)

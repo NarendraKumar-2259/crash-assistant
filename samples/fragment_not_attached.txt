@@ -1,0 +1,7 @@
+FATAL EXCEPTION: main
+Process: com.example.social, PID: 22451
+java.lang.IllegalStateException: Fragment ProfileFragment{b41c9e7} (3f0c1d52-8a7e-4c55-9b61-0d2f6f1c7a90) not attached to a context.
+	at androidx.fragment.app.Fragment.requireContext(Fragment.java:1090)
+	at com.example.social.ProfileFragment.showAvatar(ProfileFragment.kt:86)
+	at com.example.social.ProfileFragment$loadProfile$1.invokeSuspend(ProfileFragment.kt:61)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)

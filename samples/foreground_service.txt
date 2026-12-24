@@ -1,0 +1,7 @@
+12-24 09:14:02.118 18342 18342 E AndroidRuntime: FATAL EXCEPTION: main
+12-24 09:14:02.118 18342 18342 E AndroidRuntime: Process: com.example.player, PID: 18342
+12-24 09:14:02.118 18342 18342 E AndroidRuntime: android.app.RemoteServiceException$ForegroundServiceDidNotStartInTimeException: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{4f1c2d0 u0 com.example.player/.PlaybackService}
+12-24 09:14:02.118 18342 18342 E AndroidRuntime: 	at android.app.ActivityThread.generateForegroundServiceDidNotStartInTimeException(ActivityThread.java:2104)
+12-24 09:14:02.118 18342 18342 E AndroidRuntime: 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2075)
+12-24 09:14:02.118 18342 18342 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 09:14:02.118 18342 18342 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)

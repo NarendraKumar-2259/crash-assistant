@@ -1,0 +1,9 @@
+ANR in com.example.diary (com.example.diary/.EntryListActivity)
+PID: 19366
+Reason: Input dispatching timed out (com.example.diary/com.example.diary.EntryListActivity is not responding. Waited 5004ms for MotionEvent)
+"main" prio=5 tid=1 Native
+  at android.database.sqlite.SQLiteConnection.nativeExecuteForCursorWindow(Native method)
+  at android.database.sqlite.SQLiteConnection.executeForCursorWindow(SQLiteConnection.java:1003)
+  at android.database.sqlite.SQLiteCursor.getCount(SQLiteCursor.java:145)
+  at com.example.diary.EntryDao.searchAll(EntryDao.kt:73)
+  at com.example.diary.EntryListActivity.onQueryChanged(EntryListActivity.kt:118)

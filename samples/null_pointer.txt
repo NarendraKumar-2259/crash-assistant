@@ -1,0 +1,9 @@
+FATAL EXCEPTION: main
+Process: com.example.shop, PID: 9120
+java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.shop/com.example.shop.OrderActivity}: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.length()' on a null object reference
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3645)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3782)
+Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.length()' on a null object reference
+	at com.example.shop.OrderActivity.onCreate(OrderActivity.kt:41)
+	at android.app.Activity.performCreate(Activity.java:8595)
+	... 11 more

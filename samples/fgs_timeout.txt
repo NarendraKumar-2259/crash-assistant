@@ -1,0 +1,7 @@
+FATAL EXCEPTION: main
+Process: com.example.backup, PID: 30912
+android.app.RemoteServiceException$ForegroundServiceDidNotStopInTimeException: A foreground service of type dataSync did not stop within its timeout: ComponentInfo{com.example.backup/com.example.backup.UploadService}
+	at android.app.ActivityThread.generateForegroundServiceDidNotStopInTimeException(ActivityThread.java:2311)
+	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2282)
+	at android.os.Handler.dispatchMessage(Handler.java:107)
+	at android.os.Looper.loop(Looper.java:317)

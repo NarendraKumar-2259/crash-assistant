@@ -1,0 +1,7 @@
+FATAL EXCEPTION: main
+Process: com.example.gallery, PID: 20417
+java.lang.OutOfMemoryError: Failed to allocate a 48771084 byte allocation with 6291456 free bytes and 23MB until OOM, target footprint 268435456, growth limit 268435456
+	at dalvik.system.VMRuntime.newNonMovableArray(Native Method)
+	at android.graphics.Bitmap.nativeCreate(Native Method)
+	at android.graphics.BitmapFactory.decodeResource(BitmapFactory.java:548)
+	at com.example.gallery.PhotoAdapter.onBindViewHolder(PhotoAdapter.kt:36)

@@ -1,0 +1,75 @@
+[
+  {
+    "file": "samples/foreground_service.txt",
+    "section": "ForegroundServiceDidNotStartInTimeException",
+    "look_at": "PlaybackService",
+    "must_mention": ["startForeground"]
+  },
+  {
+    "file": "samples/null_pointer.txt",
+    "section": "null pointer exceptions",
+    "look_at": "OrderActivity.kt:41",
+    "must_mention": ["null", "length"]
+  },
+  {
+    "file": "samples/anr_input.txt",
+    "section": "Lock contention",
+    "look_at": "OrderRepository.kt:58",
+    "must_mention": ["lock", "main thread", "thread 23|another thread|other thread|holding thread"]
+  },
+  {
+    "file": "samples/out_of_memory.txt",
+    "section": "Decode only the pixels you render",
+    "look_at": "PhotoAdapter.kt:36",
+    "must_mention": ["bitmap|image", "setTargetSize|scale|scaling|downsampl|target dimension|smaller"]
+  },
+  {
+    "file": "samples/not_covered.txt",
+    "not_covered": true
+  },
+  {
+    "file": "samples/fgs_from_background.txt",
+    "test": true,
+    "section": "ForegroundServiceStartNotAllowedException",
+    "look_at": "SyncScheduler.kt:52",
+    "must_mention": ["background", "exempt|in the foreground|workflow|lifecycle"]
+  },
+  {
+    "file": "samples/fgs_permission.txt",
+    "test": true,
+    "section": "Foreground service exceptions > SecurityException",
+    "look_at": "TrackingService.kt:64",
+    "must_mention": ["permission", "FOREGROUND_SERVICE_LOCATION"]
+  },
+  {
+    "file": "samples/fgs_timeout.txt",
+    "test": true,
+    "section": "Timeout exceeded",
+    "look_at": "UploadService",
+    "must_mention": ["onTimeout|stopForeground", "stopSelf|stopForeground"]
+  },
+  {
+    "file": "samples/anr_broadcast.txt",
+    "test": true,
+    "section": "Broadcast receiver timeout|ANRs in BroadcastReceiver",
+    "look_at": "OrderApi.kt:47",
+    "must_mention": ["receiver|onReceive", "network|socket|fetchOrder", "thread|goAsync"]
+  },
+  {
+    "file": "samples/anr_database.txt",
+    "test": true,
+    "section": "A blocking I/O|Input dispatch timeout > Common causes",
+    "look_at": "EntryDao.kt:73",
+    "must_mention": ["main thread", "database|I/O|query"]
+  },
+  {
+    "file": "samples/fragment_not_attached.txt",
+    "test": true,
+    "not_covered": true
+  },
+  {
+    "file": "samples/no_activity_found.txt",
+    "test": true,
+    "not_covered": true
+  }
+]

@@ -1,0 +1,7 @@
+FATAL EXCEPTION: DefaultDispatcher-worker-2
+Process: com.example.shop, PID: 11984
+android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: orders.id (code 1555 SQLITE_CONSTRAINT_PRIMARYKEY)
+	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+	at com.example.shop.OrderDao_Impl.insert(OrderDao_Impl.java:88)
+	at com.example.shop.OrderRepository.save(OrderRepository.kt:34)

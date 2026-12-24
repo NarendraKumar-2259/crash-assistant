@@ -1,0 +1,6 @@
+FATAL EXCEPTION: main
+Process: com.example.reader, PID: 12703
+android.content.ActivityNotFoundException: No Activity found to handle Intent { act=android.intent.action.VIEW dat=content://com.example.reader.files/... typ=application/epub+zip flg=0x1 }
+	at android.app.Instrumentation.checkStartActivityResult(Instrumentation.java:2252)
+	at android.app.Activity.startActivityForResult(Activity.java:5780)
+	at com.example.reader.LibraryActivity.openBook(LibraryActivity.kt:134)

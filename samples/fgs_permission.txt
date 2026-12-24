@@ -1,0 +1,10 @@
+FATAL EXCEPTION: main
+Process: com.example.delivery, PID: 15077
+java.lang.RuntimeException: Unable to start service com.example.delivery.TrackingService@8a1f0c3 with Intent { cmp=com.example.delivery/.TrackingService }: java.lang.SecurityException: Starting FGS with type location callerApp=ProcessRecord{3b7de21 15077:com.example.delivery/u0a214} targetSDK=34 requires permissions: all of the permissions allOf=true [android.permission.FOREGROUND_SERVICE_LOCATION]
+	at android.app.ActivityThread.handleServiceArgs(ActivityThread.java:4839)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+Caused by: java.lang.SecurityException: Starting FGS with type location callerApp=ProcessRecord{3b7de21 15077:com.example.delivery/u0a214} targetSDK=34 requires permissions: all of the permissions allOf=true [android.permission.FOREGROUND_SERVICE_LOCATION]
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
+	at android.app.Service.startForeground(Service.java:775)
+	at com.example.delivery.TrackingService.onStartCommand(TrackingService.kt:64)
+	... 9 more
